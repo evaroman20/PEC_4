@@ -17,16 +17,16 @@ def crear_videojuego(datos: Videojuego_Crear):
     conn.close()
 
     return Videojuego_Respuesta(
-        id = nuevo_id
-        titulo = datos.titulo
-        descripcion = datos.descripcion
-        genero = datos.genero
+        id = nuevo_id,
+        titulo = datos.titulo,
+        descripcion = datos.descripcion,
+        genero = datos.genero,
         precio = datos.precio
     )
 
 
-"""Recupera la lista de los videojuegos creados en la BD."""
-def listar_videojuegos(list[Videojuego_Respuesta]):
+"""Recupera la lista de los videojuegos creados en la base de datos."""
+def listar_videojuegos() -> list[Videojuego_Respuesta]:
     conn = obtener_conexion()
     resultados = conn.execute("SELECT * FROM videojuegos").fetchall()
     conn.close()
@@ -69,7 +69,7 @@ def actualizar_videojuego(videojuego_id: int, datos: Videojuego_Crear):
     conn.close()
 
     return Videojuego_Respuesta(
-        id = videojuego_id
+        id = videojuego_id,
         titulo = datos.titulo,
         descripcion = datos.descripcion,
         genero = datos.genero,
