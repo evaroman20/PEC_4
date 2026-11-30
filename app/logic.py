@@ -1,6 +1,8 @@
 from app.database import obtener_conexion
 from app.modelos import Videojuego_Crear, Videojuego_Respuesta
 
+
+"""Inserta un nuevo videjuego en la BD y muestra lo creado."""
 def crear_videojuego(datos: Videojuego_Crear):
     conn = obtener_conexion()
     cursor = conn.cursor()
@@ -22,6 +24,8 @@ def crear_videojuego(datos: Videojuego_Crear):
         precio = datos.precio
     )
 
+
+"""Recupera la lista de los videojuegos creados en la BD."""
 def listar_videojuegos(list[Videojuego_Respuesta]):
     conn = obtener_conexion()
     resultados = conn.execute("SELECT * FROM videojuegos").fetchall()
@@ -29,6 +33,8 @@ def listar_videojuegos(list[Videojuego_Respuesta]):
 
     return [Videojuego_Respuesta(**dict(fila)) for fila in resultados]
 
+
+"""Busca un videojugo por su ID."""
 def obtener_videojuego_id(videojuego_id: int):
     conn = obtener_conexion()
     cursor = conn.cursor()
@@ -42,6 +48,8 @@ def obtener_videojuego_id(videojuego_id: int):
 
     return Videojuego_Respuesta(**dict(fila))
 
+
+"""Actualiza un videojuego por su ID."""
 def actualizar_videojuego(videojuego_id: int, datos: Videojuego_Crear):
     conn = obtener_conexion()
     cursor = conn.cursor()
@@ -68,6 +76,8 @@ def actualizar_videojuego(videojuego_id: int, datos: Videojuego_Crear):
         precio = datos.precio
     )
 
+
+"""Elimina un videojuego por su ID."""
 def eliminar_videojuego(videojuego_id: int):
     conn = obtener_conexion()
     cursor = conn.cursor()
