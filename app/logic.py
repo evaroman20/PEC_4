@@ -1,0 +1,83 @@
+from app.database import obtener_conexion
+from app.modelos import Videojuego_Crear, Videojuego_Respuesta
+
+def crear_videojuego(datos: Videojuego_Crear):
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "INSERT INTO videojuegos (titulo, descripcion, genero, precio) VALUES (?, ?, ?, ?)",
+        (datos.titulo, datos.descripcion, datos.genero, datos.precio)
+    )
+
+    conn.commit()
+    nuevo_id = cursor.lastrowid
+    conn.close()
+
+    return Videojuego_Respuesta(
+        id = nuevo_id
+        titulo = datos.titulo
+        descripcion = datos.descripcion
+        genero = datos.genero
+        precio = datos.precio
+    )
+
+def listar_videojuegos(list[Videojuego_Respuesta]):
+    conn = obtener_conexion()
+    resultados = conn.execute("SELECT * FROM videojuegos").fetchall()
+    conn.close()
+
+    return [Videojuego_Respuesta(**dict(fila)) for fila in resultados]
+
+def obtener_videojuego_id(videojuego_id: int):
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM videojuegos WHERE id = ?", (videojuego_id,))
+    fila = cursor.fetchone()
+    conn.close()
+
+    if fila is None:
+        return None
+
+    return Videojuego_Respuesta(**dict(fila))
+
+def actualizar_videojuego(videojuego_id: int, datos: Videojuego_Crear):
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT 1 FROM videojuegos WHERE id = ?", (videojuego_id,))
+    if cursor.fetchone() is None:
+        conn.close()
+        return None
+
+    cursor.execute(
+        """UPDATE videojuegos
+        SET titulo = ?, descripcion = ?, genero = ?, precio = ?
+        WHERE id = ?""",
+        (datos.titulo, datos.descripcion, datos.genero, datos.precio, videojuego_id)
+    )
+    conn.commit()
+    conn.close()
+
+    return Videojuego_Respuesta(
+        id = videojuego_id
+        titulo = datos.titulo,
+        descripcion = datos.descripcion,
+        genero = datos.genero,
+        precio = datos.precio
+    )
+
+def eliminar_videojuego(videojuego_id: int):
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM videojuego WHERE id = ?", (videojuego_id))
+
+    if cursor.rowcount == 0:
+        conn.close()
+        return False
+
+    conn.commit()
+    conn.close()
+    return True
