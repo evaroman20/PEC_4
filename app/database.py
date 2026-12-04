@@ -15,8 +15,8 @@ def inicializar_db():
     conexion = obtener_conexion()
     cursor = conexion.cursor()
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS videjuegos (
-        id INTEGER PRIMARY KEY AUTOINCREMENTS,
+        CREATE TABLE IF NOT EXISTS videojuegos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         titulo TEXT NOT NULL,
         descripcion TEXT NOT NULL,
         genero TEXT NOT NULL,

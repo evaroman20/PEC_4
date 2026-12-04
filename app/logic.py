@@ -3,7 +3,7 @@ from app.modelos import Videojuego_Crear, Videojuego_Respuesta
 
 
 """Inserta un nuevo videjuego en la BD y muestra lo creado."""
-def crear_videojuego(datos: Videojuego_Crear):
+def crear_videojuegos(datos: Videojuego_Crear):
     conn = obtener_conexion()
     cursor = conn.cursor()
 
@@ -82,7 +82,7 @@ def eliminar_videojuego(videojuego_id: int):
     conn = obtener_conexion()
     cursor = conn.cursor()
 
-    cursor.execute("DELETE FROM videojuego WHERE id = ?", (videojuego_id))
+    cursor.execute("DELETE FROM videojuegos WHERE id = ?", (videojuego_id,))
 
     if cursor.rowcount == 0:
         conn.close()
