@@ -1,10 +1,13 @@
 from app.database import obtener_conexion
 from app.modelos import Videojuego_Crear, Videojuego_Respuesta
+import logging
 
+logger = logging.getLogger(__name__)
 
 """Inserta un nuevo videjuego en la BD y muestra lo creado."""
 def crear_videojuegos(datos: Videojuego_Crear):
     conn = obtener_conexion()
+    logger.info(f"Videojuego creado con ID {nuevo_id}: {datos.titulo}")
     cursor = conn.cursor()
 
     cursor.execute(
@@ -30,6 +33,7 @@ def listar_videojuegos() -> list[Videojuego_Respuesta]:
     conn = obtener_conexion()
     resultados = conn.execute("SELECT * FROM videojuegos").fetchall()
     conn.close()
+    logger.info(f"Listado consultado: {len(resultados)} videojuegos encontrados.")
 
     return [Videojuego_Respuesta(**dict(fila)) for fila in resultados]
 
@@ -66,6 +70,7 @@ def actualizar_videojuego(videojuego_id: int, datos: Videojuego_Crear):
         (datos.titulo, datos.descripcion, datos.genero, datos.precio, videojuego_id)
     )
     conn.commit()
+    logger.info(f"Videojuego con ID {videojuego_id} eliminado.")
     conn.close()
 
     return Videojuego_Respuesta(
